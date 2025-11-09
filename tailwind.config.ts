@@ -57,6 +57,14 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        tamv: {
+          cyber: "hsl(var(--tamv-cyber))",
+          "cyber-foreground": "hsl(var(--tamv-cyber-foreground))",
+          glow: "hsl(var(--tamv-glow))",
+          dark: "hsl(var(--tamv-dark))",
+          "dark-secondary": "hsl(var(--tamv-dark-secondary))",
+          glass: "hsl(var(--tamv-glass))",
+        },
       },
       borderRadius: {
         lg: "var(--radius)",
