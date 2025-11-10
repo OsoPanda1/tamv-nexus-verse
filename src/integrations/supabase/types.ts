@@ -14,16 +14,407 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      assets: {
+        Row: {
+          asset_type: Database["public"]["Enums"]["asset_type"]
+          category: string | null
+          certificate_hash: string | null
+          created_at: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_certified: boolean | null
+          metadata: Json | null
+          owner_id: string | null
+          title: string
+        }
+        Insert: {
+          asset_type: Database["public"]["Enums"]["asset_type"]
+          category?: string | null
+          certificate_hash?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_certified?: boolean | null
+          metadata?: Json | null
+          owner_id?: string | null
+          title: string
+        }
+        Update: {
+          asset_type?: Database["public"]["Enums"]["asset_type"]
+          category?: string | null
+          certificate_hash?: string | null
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_certified?: boolean | null
+          metadata?: Json | null
+          owner_id?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      conversation_participants: {
+        Row: {
+          conversation_id: string | null
+          id: string
+          joined_at: string | null
+          user_id: string | null
+        }
+        Insert: {
+          conversation_id?: string | null
+          id?: string
+          joined_at?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          conversation_id?: string | null
+          id?: string
+          joined_at?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "conversation_participants_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      conversations: {
+        Row: {
+          created_at: string | null
+          id: string
+          is_group: boolean | null
+          name: string | null
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          is_group?: boolean | null
+          name?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          is_group?: boolean | null
+          name?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      crisis_alerts: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          id: string
+          institution: string | null
+          level: Database["public"]["Enums"]["alert_level"] | null
+          reported_by: string | null
+          resolved_at: string | null
+          status: string | null
+          title: string
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          institution?: string | null
+          level?: Database["public"]["Enums"]["alert_level"] | null
+          reported_by?: string | null
+          resolved_at?: string | null
+          status?: string | null
+          title: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          institution?: string | null
+          level?: Database["public"]["Enums"]["alert_level"] | null
+          reported_by?: string | null
+          resolved_at?: string | null
+          status?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      dreamspaces: {
+        Row: {
+          category: string | null
+          created_at: string | null
+          creator_id: string | null
+          description: string | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          rating: number | null
+          title: string
+          updated_at: string | null
+          user_count: number | null
+          xr_data: Json | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string | null
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          rating?: number | null
+          title: string
+          updated_at?: string | null
+          user_count?: number | null
+          xr_data?: Json | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string | null
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          rating?: number | null
+          title?: string
+          updated_at?: string | null
+          user_count?: number | null
+          xr_data?: Json | null
+        }
+        Relationships: []
+      }
+      messages: {
+        Row: {
+          attachment_url: string | null
+          content: string
+          conversation_id: string | null
+          created_at: string | null
+          id: string
+          sender_id: string | null
+        }
+        Insert: {
+          attachment_url?: string | null
+          content: string
+          conversation_id?: string | null
+          created_at?: string | null
+          id?: string
+          sender_id?: string | null
+        }
+        Update: {
+          attachment_url?: string | null
+          content?: string
+          conversation_id?: string | null
+          created_at?: string | null
+          id?: string
+          sender_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_conversation_id_fkey"
+            columns: ["conversation_id"]
+            isOneToOne: false
+            referencedRelation: "conversations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pi_scores: {
+        Row: {
+          category: string | null
+          created_at: string | null
+          id: string
+          reason: string | null
+          score: number
+          user_id: string | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string | null
+          id?: string
+          reason?: string | null
+          score: number
+          user_id?: string | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string | null
+          id?: string
+          reason?: string | null
+          score?: number
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          bio: string | null
+          created_at: string | null
+          full_name: string | null
+          id: string
+          membership_tier: Database["public"]["Enums"]["membership_tier"] | null
+          pi_score: number | null
+          updated_at: string | null
+          username: string
+          wallet_balance: number | null
+        }
+        Insert: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id: string
+          membership_tier?:
+            | Database["public"]["Enums"]["membership_tier"]
+            | null
+          pi_score?: number | null
+          updated_at?: string | null
+          username: string
+          wallet_balance?: number | null
+        }
+        Update: {
+          avatar_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          full_name?: string | null
+          id?: string
+          membership_tier?:
+            | Database["public"]["Enums"]["membership_tier"]
+            | null
+          pi_score?: number | null
+          updated_at?: string | null
+          username?: string
+          wallet_balance?: number | null
+        }
+        Relationships: []
+      }
+      streams: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          ended_at: string | null
+          host_id: string | null
+          id: string
+          is_live: boolean | null
+          scheduled_at: string | null
+          started_at: string | null
+          stream_url: string | null
+          thumbnail_url: string | null
+          title: string
+          viewer_count: number | null
+        }
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          ended_at?: string | null
+          host_id?: string | null
+          id?: string
+          is_live?: boolean | null
+          scheduled_at?: string | null
+          started_at?: string | null
+          stream_url?: string | null
+          thumbnail_url?: string | null
+          title: string
+          viewer_count?: number | null
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          ended_at?: string | null
+          host_id?: string | null
+          id?: string
+          is_live?: boolean | null
+          scheduled_at?: string | null
+          started_at?: string | null
+          stream_url?: string | null
+          thumbnail_url?: string | null
+          title?: string
+          viewer_count?: number | null
+        }
+        Relationships: []
+      }
+      transactions: {
+        Row: {
+          amount: number
+          created_at: string | null
+          description: string | null
+          id: string
+          recipient_id: string | null
+          status: string | null
+          transaction_type: Database["public"]["Enums"]["transaction_type"]
+          user_id: string | null
+        }
+        Insert: {
+          amount: number
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          recipient_id?: string | null
+          status?: string | null
+          transaction_type: Database["public"]["Enums"]["transaction_type"]
+          user_id?: string | null
+        }
+        Update: {
+          amount?: number
+          created_at?: string | null
+          description?: string | null
+          id?: string
+          recipient_id?: string | null
+          status?: string | null
+          transaction_type?: Database["public"]["Enums"]["transaction_type"]
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      alert_level: "low" | "medium" | "high" | "critical"
+      app_role: "admin" | "moderator" | "user"
+      asset_type: "nft" | "certificate" | "badge" | "document"
+      membership_tier: "free" | "basic" | "premium" | "enterprise"
+      transaction_type:
+        | "deposit"
+        | "withdrawal"
+        | "transfer"
+        | "gift"
+        | "purchase"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +541,18 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      alert_level: ["low", "medium", "high", "critical"],
+      app_role: ["admin", "moderator", "user"],
+      asset_type: ["nft", "certificate", "badge", "document"],
+      membership_tier: ["free", "basic", "premium", "enterprise"],
+      transaction_type: [
+        "deposit",
+        "withdrawal",
+        "transfer",
+        "gift",
+        "purchase",
+      ],
+    },
   },
 } as const
