@@ -1,4 +1,4 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { 
   Home, 
@@ -10,12 +10,17 @@ import {
   AlertTriangle,
   Image,
   BookOpen,
-  Settings
+  Settings,
+  LogOut,
+  LogIn
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/hooks/useAuth";
 
 const Navigation = () => {
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, signOut } = useAuth();
 
   const navItems = [
     { path: "/", label: "Inicio", icon: Home },
@@ -64,12 +69,36 @@ const Navigation = () => {
           </div>
 
           <div className="flex items-center gap-2">
-            <Button size="sm" variant="outline" className="hidden md:flex">
-              Entrar
-            </Button>
-            <Button size="sm" className="bg-gradient-to-r from-primary to-secondary hover:opacity-90">
-              Comenzar
-            </Button>
+            {user ? (
+              <Button 
+                size="sm" 
+                variant="outline" 
+                onClick={signOut} 
+                className="gap-2"
+              >
+                <LogOut className="h-4 w-4" />
+                Salir
+              </Button>
+            ) : (
+              <>
+                <Button 
+                  size="sm" 
+                  variant="outline" 
+                  onClick={() => navigate("/auth")} 
+                  className="hidden md:flex gap-2"
+                >
+                  <LogIn className="h-4 w-4" />
+                  Entrar
+                </Button>
+                <Button 
+                  size="sm" 
+                  onClick={() => navigate("/auth")} 
+                  className="bg-gradient-to-r from-primary to-secondary hover:opacity-90"
+                >
+                  Comenzar
+                </Button>
+              </>
+            )}
           </div>
         </div>
       </div>

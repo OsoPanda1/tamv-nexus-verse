@@ -15,6 +15,7 @@ import CrisisMonitor from "./pages/CrisisMonitor";
 import Gallery from "./pages/Gallery";
 import BookPI from "./pages/BookPI";
 import Settings from "./pages/Settings";
+import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -30,6 +31,7 @@ const App = () => (
           <IsabellaWidget />
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/auth" element={<Auth />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/dreamspaces" element={<DreamSpaces />} />
             <Route path="/chat" element={<Chat />} />

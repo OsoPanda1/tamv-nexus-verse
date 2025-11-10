@@ -2,6 +2,9 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { useState } from "react";
+import XRViewer from "@/components/XRViewer";
 import { 
   Sparkles, 
   Search, 
@@ -10,10 +13,12 @@ import {
   Eye,
   Star,
   TrendingUp,
-  Filter
+  Filter,
+  Maximize
 } from "lucide-react";
 
 const DreamSpaces = () => {
+  const [selectedSpace, setSelectedSpace] = useState<string | null>(null);
   const spaces = [
     {
       id: 1,
@@ -191,9 +196,13 @@ const DreamSpaces = () => {
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                    <Button size="sm" className="bg-gradient-to-r from-primary to-secondary">
-                      <Eye className="h-4 w-4 mr-2" />
-                      Entrar
+                    <Button 
+                      size="sm" 
+                      className="bg-gradient-to-r from-primary to-secondary"
+                      onClick={() => setSelectedSpace(space.id.toString())}
+                    >
+                      <Maximize className="h-4 w-4 mr-2" />
+                      Ver en XR
                     </Button>
                   </div>
                 </div>
@@ -234,6 +243,18 @@ const DreamSpaces = () => {
             Comenzar Ahora
           </Button>
         </Card>
+
+        {/* XR Viewer Dialog */}
+        <Dialog open={!!selectedSpace} onOpenChange={() => setSelectedSpace(null)}>
+          <DialogContent className="max-w-5xl h-[80vh] p-6">
+            <DialogHeader>
+              <DialogTitle>Experiencia XR - {spaces.find(s => s.id.toString() === selectedSpace)?.title}</DialogTitle>
+            </DialogHeader>
+            <div className="flex-1 h-full">
+              {selectedSpace && <XRViewer spaceId={selectedSpace} />}
+            </div>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );
