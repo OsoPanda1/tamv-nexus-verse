@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
 
 type Message = { role: "user" | "assistant"; content: string };
 
@@ -8,9 +9,61 @@ export const useIsabellaChat = () => {
 
   const CHAT_URL = `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/isabella-chat`;
 
+  // Cargar historial de conversaciones al iniciar
+  useEffect(() => {
+    loadConversationHistory();
+  }, []);
+
+  const loadConversationHistory = async () => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { data, error } = await supabase
+        .from('isabella_conversations')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: true })
+        .limit(50);
+
+      if (error) throw error;
+
+      if (data) {
+        const loadedMessages: Message[] = data.map(msg => ({
+          role: msg.message_role as "user" | "assistant",
+          content: msg.content
+        }));
+        setMessages(loadedMessages);
+      }
+    } catch (error) {
+      console.error("Error cargando historial:", error);
+    }
+  };
+
+  const saveMessage = async (role: "user" | "assistant", content: string, emotionalAnalysis?: any) => {
+    try {
+      const { data: { user } } = await supabase.auth.getUser();
+      if (!user) return;
+
+      const { error } = await supabase
+        .from('isabella_conversations')
+        .insert({
+          user_id: user.id,
+          message_role: role,
+          content,
+          emotional_analysis: emotionalAnalysis
+        });
+
+      if (error) throw error;
+    } catch (error) {
+      console.error("Error guardando mensaje:", error);
+    }
+  };
+
   const sendMessage = async (userMessage: string) => {
     const userMsg: Message = { role: "user", content: userMessage };
     setMessages(prev => [...prev, userMsg]);
+    await saveMessage("user", userMessage);
     setIsLoading(true);
 
     let assistantContent = "";
@@ -75,6 +128,11 @@ export const useIsabellaChat = () => {
             break;
           }
         }
+      }
+
+      // Guardar respuesta final de Isabella
+      if (assistantContent) {
+        await saveMessage("assistant", assistantContent);
       }
 
       setIsLoading(false);

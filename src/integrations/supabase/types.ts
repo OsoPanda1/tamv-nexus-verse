@@ -56,6 +56,53 @@ export type Database = {
         }
         Relationships: []
       }
+      book_pi_registry: {
+        Row: {
+          asset_id: string | null
+          content_hash: string
+          created_at: string
+          id: string
+          legal_status: string | null
+          metadata: Json
+          qr_code: string | null
+          timestamp: string
+          user_id: string | null
+          version: number
+        }
+        Insert: {
+          asset_id?: string | null
+          content_hash: string
+          created_at?: string
+          id?: string
+          legal_status?: string | null
+          metadata?: Json
+          qr_code?: string | null
+          timestamp?: string
+          user_id?: string | null
+          version?: number
+        }
+        Update: {
+          asset_id?: string | null
+          content_hash?: string
+          created_at?: string
+          id?: string
+          legal_status?: string | null
+          metadata?: Json
+          qr_code?: string | null
+          timestamp?: string
+          user_id?: string | null
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "book_pi_registry_asset_id_fkey"
+            columns: ["asset_id"]
+            isOneToOne: false
+            referencedRelation: "assets"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       conversation_participants: {
         Row: {
           conversation_id: string | null
@@ -187,6 +234,33 @@ export type Database = {
           updated_at?: string | null
           user_count?: number | null
           xr_data?: Json | null
+        }
+        Relationships: []
+      }
+      isabella_conversations: {
+        Row: {
+          content: string
+          created_at: string
+          emotional_analysis: Json | null
+          id: string
+          message_role: string
+          user_id: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          emotional_analysis?: Json | null
+          id?: string
+          message_role: string
+          user_id?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          emotional_analysis?: Json | null
+          id?: string
+          message_role?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -337,6 +411,39 @@ export type Database = {
           thumbnail_url?: string | null
           title?: string
           viewer_count?: number | null
+        }
+        Relationships: []
+      }
+      system_backups: {
+        Row: {
+          backup_type: string
+          completed_at: string | null
+          created_at: string
+          file_path: string | null
+          hash: string | null
+          id: string
+          metadata: Json | null
+          status: string
+        }
+        Insert: {
+          backup_type: string
+          completed_at?: string | null
+          created_at?: string
+          file_path?: string | null
+          hash?: string | null
+          id?: string
+          metadata?: Json | null
+          status?: string
+        }
+        Update: {
+          backup_type?: string
+          completed_at?: string | null
+          created_at?: string
+          file_path?: string | null
+          hash?: string | null
+          id?: string
+          metadata?: Json | null
+          status?: string
         }
         Relationships: []
       }

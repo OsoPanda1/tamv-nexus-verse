@@ -2,3 +2,9 @@ project_id = "exgecxmmbllgeeowfkpg"
 
 [functions.isabella-chat]
 verify_jwt = false
+
+[functions.book-pi-registry]
+verify_jwt = true
+
+[functions.system-backup]
+verify_jwt = false
