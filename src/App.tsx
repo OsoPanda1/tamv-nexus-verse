@@ -3,7 +3,9 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Navigation from "./components/Navigation";
+import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "./components/AppSidebar";
+import { NotificationCenter } from "./components/NotificationCenter";
 import IsabellaWidget from "./components/IsabellaWidget";
 import Home from "./pages/Home";
 import Profile from "./pages/Profile";
@@ -17,6 +19,11 @@ import BookPI from "./pages/BookPI";
 import Settings from "./pages/Settings";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
+import Documentation from "./pages/Documentation";
+import Audits from "./pages/Audits";
+import Channels from "./pages/Channels";
+import Groups from "./pages/Groups";
+import SensoryConcerts from "./pages/SensoryConcerts";
 
 const queryClient = new QueryClient();
 
@@ -26,25 +33,38 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <div className="min-h-screen bg-background dark">
-          <Navigation />
-          <IsabellaWidget />
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/auth" element={<Auth />} />
-            <Route path="/profile" element={<Profile />} />
-            <Route path="/dreamspaces" element={<DreamSpaces />} />
-            <Route path="/chat" element={<Chat />} />
-            <Route path="/lives" element={<Lives />} />
-            <Route path="/membership" element={<Membership />} />
-            <Route path="/crisis" element={<CrisisMonitor />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/book-pi" element={<BookPI />} />
-            <Route path="/settings" element={<Settings />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </div>
+        <SidebarProvider>
+          <div className="min-h-screen flex w-full bg-background dark">
+            <AppSidebar />
+            <div className="flex-1 flex flex-col">
+              <header className="h-14 flex items-center justify-end px-6 border-b border-border/40 bg-background/95 backdrop-blur-sm">
+                <NotificationCenter />
+              </header>
+              <main className="flex-1 overflow-auto">
+                <IsabellaWidget />
+                <Routes>
+                  <Route path="/" element={<Home />} />
+                  <Route path="/auth" element={<Auth />} />
+                  <Route path="/profile" element={<Profile />} />
+                  <Route path="/dreamspaces" element={<DreamSpaces />} />
+                  <Route path="/chat" element={<Chat />} />
+                  <Route path="/lives" element={<Lives />} />
+                  <Route path="/membership" element={<Membership />} />
+                  <Route path="/crisis" element={<CrisisMonitor />} />
+                  <Route path="/gallery" element={<Gallery />} />
+                  <Route path="/book-pi" element={<BookPI />} />
+                  <Route path="/settings" element={<Settings />} />
+                  <Route path="/documentation" element={<Documentation />} />
+                  <Route path="/audits" element={<Audits />} />
+                  <Route path="/channels" element={<Channels />} />
+                  <Route path="/groups" element={<Groups />} />
+                  <Route path="/sensory-concerts" element={<SensoryConcerts />} />
+                  <Route path="*" element={<NotFound />} />
+                </Routes>
+              </main>
+            </div>
+          </div>
+        </SidebarProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
