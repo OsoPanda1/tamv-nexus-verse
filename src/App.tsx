@@ -24,6 +24,7 @@ import Audits from "./pages/Audits";
 import Channels from "./pages/Channels";
 import Groups from "./pages/Groups";
 import SensoryConcerts from "./pages/SensoryConcerts";
+import IsabellaChat from "./pages/IsabellaChat";
 
 const queryClient = new QueryClient();
 
@@ -48,6 +49,7 @@ const App = () => (
                   <Route path="/profile" element={<Profile />} />
                   <Route path="/dreamspaces" element={<DreamSpaces />} />
                   <Route path="/chat" element={<Chat />} />
+                  <Route path="/isabella" element={<IsabellaChat />} />
                   <Route path="/lives" element={<Lives />} />
                   <Route path="/membership" element={<Membership />} />
                   <Route path="/crisis" element={<CrisisMonitor />} />

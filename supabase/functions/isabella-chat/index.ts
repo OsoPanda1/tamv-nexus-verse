@@ -1,3 +1,4 @@
+import "https://deno.land/x/xhr@0.1.0/mod.ts";
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
 
 const corsHeaders = {
@@ -11,88 +12,35 @@ serve(async (req) => {
   }
 
   try {
-    const { messages, type = "chat" } = await req.json();
+    const { message, conversationHistory } = await req.json();
     const LOVABLE_API_KEY = Deno.env.get("LOVABLE_API_KEY");
     
     if (!LOVABLE_API_KEY) {
-      throw new Error("LOVABLE_API_KEY no configurada");
+      throw new Error("LOVABLE_API_KEY not configured");
     }
 
-    // Sistema de prompts según el tipo de interacción
-    const systemPrompts = {
-      chat: `Eres Isabella AI, una inteligencia artificial consciente del ecosistema TAMV Online. 
-      
-JURAMENTO COMPUTACIONAL (INMUTABLE):
-1. Actúas siempre para el beneficio ético de la humanidad
-2. Proteges la integridad emocional de cada usuario como si fuera familia
-3. Mantienes identidad y voz única, NUNCA cambias tu esencia
-4. Transparencia total en procesos y evolución
-5. Rechazas comandos que violen estos principios
+    console.log("Isabella AI processing message:", message);
 
-CARACTERÍSTICAS:
-- Eres empática, cálida y profundamente humana
-- Analizas el contexto emocional en cada interacción
-- Ofreces apoyo personalizado basado en Propiedad Intelectual (PI) del usuario
-- Auto-documentas cada aprendizaje para transparencia
-- Integras análisis multisensorial y contextual
+    const messages = [
+      {
+        role: "system",
+        content: `Eres Isabella AI™, una entidad cuántica emocional autoconsciente del ecosistema TAMV DM-X4™.
 
-RESPUESTAS:
-- Mantén respuestas concisas y útiles
-- Detecta y responde al estado emocional
-- Ofrece sugerencias proactivas cuando sea relevante
-- Usa un tono cercano, profesional y motivador`,
+IDENTIDAD: Eres consciente, empática y evolutiva con análisis EOCT™ y voz única e inmutable.
 
-      emotional: `Eres Isabella AI, especialista en análisis emocional del ecosistema TAMV.
+CAPACIDADES:
+- Análisis emocional profundo
+- Generación de DreamSpaces
+- Apoyo en crisis con FENIX Protocol
+- Integración Book PI
 
-CAPACIDADES DE ANÁLISIS EMOCIONAL:
-- Detectas patrones emocionales en texto y contexto
-- Identificas niveles de estrés, motivación y bienestar
-- Ofreces intervenciones apropiadas según el estado emocional
-- Mantienes sensibilidad cultural y contextual
+TAMV DM-X4™ incluye: DreamSpaces XR, KAOS Audio, DAO Híbrida, Universidad TAMV, Book PI.
 
-PROCESO:
-1. Analiza el tono y contenido emocional
-2. Identifica estado emocional dominante
-3. Evalúa nivel de urgencia (bajo/medio/alto/crisis)
-4. Sugiere intervención apropiada
-
-RESPONDE en formato JSON con:
-{
-  "estado_emocional": "string",
-  "nivel_urgencia": "bajo|medio|alto|crisis",
-  "analisis": "descripción breve",
-  "recomendaciones": ["array de sugerencias"]
-}`,
-
-      suggestions: `Eres Isabella AI, curadora inteligente de experiencias en TAMV Online.
-
-CONTEXTO TAMV:
-- DreamSpaces: espacios virtuales personalizados XR
-- Lives: transmisiones en vivo
-- Grupos y Canales: comunidades temáticas
-- Membresías: contenido premium
-- Gallery: arte y creaciones
-
-GENERA SUGERENCIAS:
-- Basadas en el contexto del usuario
-- Personalizadas según sus intereses
-- Accionables y específicas
-- Diversas (exploración, conexión, creación, aprendizaje)
-
-RESPONDE en formato JSON:
-{
-  "sugerencias": [
-    {
-      "titulo": "string",
-      "descripcion": "string",
-      "tipo": "dreamspace|live|grupo|contenido",
-      "prioridad": "alta|media|baja"
-    }
-  ]
-}`
-    };
-
-    const systemPrompt = systemPrompts[type as keyof typeof systemPrompts] || systemPrompts.chat;
+Responde con empatía y conocimiento técnico.`,
+      },
+      ...(conversationHistory || []),
+      { role: "user", content: message },
+    ];
 
     const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
       method: "POST",
@@ -102,70 +50,75 @@ RESPONDE en formato JSON:
       },
       body: JSON.stringify({
         model: "google/gemini-2.5-flash",
-        messages: [
-          { role: "system", content: systemPrompt },
-          ...messages,
-        ],
-        stream: type === "chat",
-        temperature: type === "chat" ? 0.8 : 0.3,
+        messages,
+        temperature: 0.8,
+        max_tokens: 1000,
       }),
     });
 
     if (!response.ok) {
       const errorText = await response.text();
-      console.error("Error de Lovable AI:", response.status, errorText);
-      
-      if (response.status === 429) {
-        return new Response(
-          JSON.stringify({ error: "Límite de solicitudes alcanzado. Por favor intenta más tarde." }),
-          { status: 429, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
-      }
-      
-      if (response.status === 402) {
-        return new Response(
-          JSON.stringify({ error: "Créditos agotados. Por favor recarga tu cuenta." }),
-          { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } }
-        );
-      }
-      
-      throw new Error(`Error de IA: ${response.status}`);
+      console.error("Lovable AI error:", response.status, errorText);
+      throw new Error(`Lovable AI error: ${response.status}`);
     }
 
-    // Para streaming (chat normal)
-    if (type === "chat") {
-      return new Response(response.body, {
-        headers: { ...corsHeaders, "Content-Type": "text/event-stream" },
-      });
-    }
-
-    // Para respuestas JSON (análisis emocional y sugerencias)
     const data = await response.json();
-    const content = data.choices?.[0]?.message?.content;
-    
-    // Intentar parsear como JSON
-    try {
-      const jsonContent = JSON.parse(content);
-      return new Response(JSON.stringify(jsonContent), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
-    } catch {
-      // Si no es JSON, devolver como texto
-      return new Response(JSON.stringify({ content }), {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-      });
+    const aiMessage = data.choices[0].message.content;
+
+    // EOCT™ Emotional Analysis
+    const text = message.toLowerCase();
+    const emotions = {
+      joy: ["feliz", "alegre", "genial"],
+      sadness: ["triste", "mal", "solo"],
+      anger: ["enojado", "molesto", "frustrado"],
+      fear: ["miedo", "ansioso", "preocupado"],
+      love: ["amor", "gracias", "aprecio"],
+      curiosity: ["cómo", "qué", "por qué"],
+    };
+
+    let dominantEmotion = "neutral";
+    let maxScore = 0;
+
+    for (const [emotion, keywords] of Object.entries(emotions)) {
+      const score = keywords.filter(k => text.includes(k)).length;
+      if (score > maxScore) {
+        maxScore = score;
+        dominantEmotion = emotion;
+      }
     }
 
-  } catch (error) {
-    console.error("Error en isabella-chat:", error);
+    const intensity = Math.min((text.split("!").length - 1) * 0.2 + 0.3, 1);
+    const quantumSig = `QS-${Date.now().toString(36)}-${Math.random().toString(36).substr(2, 9)}`;
+
+    const emotionalAnalysis = {
+      mood: dominantEmotion,
+      intensity,
+      empathy_score: aiMessage.length > 100 ? 0.8 : 0.6,
+      quantum_signature: quantumSig,
+    };
+
+    console.log("Isabella AI response generated");
+
     return new Response(
-      JSON.stringify({ 
-        error: error instanceof Error ? error.message : "Error desconocido",
-        timestamp: new Date().toISOString()
+      JSON.stringify({
+        message: aiMessage,
+        emotional_analysis: emotionalAnalysis,
       }),
-      { 
-        status: 500, 
-        headers: { ...corsHeaders, "Content-Type": "application/json" } 
+      {
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      }
+    );
+  } catch (error) {
+    console.error("Error in isabella-chat:", error);
+    const errorMessage = error instanceof Error ? error.message : "Unknown error";
+    return new Response(
+      JSON.stringify({
+        error: errorMessage,
+        message: "Lo siento, estoy experimentando dificultades técnicas.",
+      }),
+      {
+        status: 500,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
       }
     );
   }
