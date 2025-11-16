@@ -17,6 +17,7 @@ import {
 const mainItems = [
   { title: "Inicio", url: "/", icon: Home },
   { title: "Perfil", url: "/profile", icon: User },
+  { title: "Isabella AI", url: "/isabella", icon: MessageSquare },
   { title: "Chat", url: "/chat", icon: MessageSquare },
   { title: "DreamSpaces", url: "/dreamspaces", icon: Sparkles },
 ];
