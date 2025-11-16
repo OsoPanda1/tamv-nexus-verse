@@ -56,6 +56,48 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_reports: {
+        Row: {
+          audit_data: Json
+          certification_hash: string | null
+          completed_at: string | null
+          created_at: string
+          description: string | null
+          generated_by: string | null
+          id: string
+          qr_code: string | null
+          report_type: string
+          status: string
+          title: string
+        }
+        Insert: {
+          audit_data?: Json
+          certification_hash?: string | null
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          generated_by?: string | null
+          id?: string
+          qr_code?: string | null
+          report_type: string
+          status?: string
+          title: string
+        }
+        Update: {
+          audit_data?: Json
+          certification_hash?: string | null
+          completed_at?: string | null
+          created_at?: string
+          description?: string | null
+          generated_by?: string | null
+          id?: string
+          qr_code?: string | null
+          report_type?: string
+          status?: string
+          title?: string
+        }
+        Relationships: []
+      }
       book_pi_registry: {
         Row: {
           asset_id: string | null
@@ -102,6 +144,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      channels: {
+        Row: {
+          category: string | null
+          created_at: string
+          creator_id: string | null
+          description: string | null
+          id: string
+          is_public: boolean | null
+          member_count: number | null
+          metadata: Json | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          member_count?: number | null
+          metadata?: Json | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          creator_id?: string | null
+          description?: string | null
+          id?: string
+          is_public?: boolean | null
+          member_count?: number | null
+          metadata?: Json | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       conversation_participants: {
         Row: {
@@ -237,6 +318,48 @@ export type Database = {
         }
         Relationships: []
       }
+      groups: {
+        Row: {
+          category: string | null
+          created_at: string
+          creator_id: string | null
+          description: string | null
+          dreamspace_id: string | null
+          id: string
+          is_private: boolean | null
+          member_count: number | null
+          metadata: Json | null
+          name: string
+          updated_at: string
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          creator_id?: string | null
+          description?: string | null
+          dreamspace_id?: string | null
+          id?: string
+          is_private?: boolean | null
+          member_count?: number | null
+          metadata?: Json | null
+          name: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          creator_id?: string | null
+          description?: string | null
+          dreamspace_id?: string | null
+          id?: string
+          is_private?: boolean | null
+          member_count?: number | null
+          metadata?: Json | null
+          name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       isabella_conversations: {
         Row: {
           content: string
@@ -298,6 +421,45 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      notifications: {
+        Row: {
+          action_url: string | null
+          created_at: string
+          id: string
+          message: string
+          metadata: Json | null
+          priority: string
+          read: boolean | null
+          title: string
+          type: string
+          user_id: string | null
+        }
+        Insert: {
+          action_url?: string | null
+          created_at?: string
+          id?: string
+          message: string
+          metadata?: Json | null
+          priority?: string
+          read?: boolean | null
+          title: string
+          type?: string
+          user_id?: string | null
+        }
+        Update: {
+          action_url?: string | null
+          created_at?: string
+          id?: string
+          message?: string
+          metadata?: Json | null
+          priority?: string
+          read?: boolean | null
+          title?: string
+          type?: string
+          user_id?: string | null
+        }
+        Relationships: []
       }
       pi_scores: {
         Row: {
@@ -366,6 +528,48 @@ export type Database = {
           updated_at?: string | null
           username?: string
           wallet_balance?: number | null
+        }
+        Relationships: []
+      }
+      sensory_concerts: {
+        Row: {
+          created_at: string
+          description: string | null
+          duration_minutes: number | null
+          host_id: string | null
+          id: string
+          is_active: boolean | null
+          metadata: Json | null
+          participants_count: number | null
+          scheduled_at: string | null
+          sensory_profile: Json | null
+          title: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          host_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          metadata?: Json | null
+          participants_count?: number | null
+          scheduled_at?: string | null
+          sensory_profile?: Json | null
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          host_id?: string | null
+          id?: string
+          is_active?: boolean | null
+          metadata?: Json | null
+          participants_count?: number | null
+          scheduled_at?: string | null
+          sensory_profile?: Json | null
+          title?: string
         }
         Relationships: []
       }
