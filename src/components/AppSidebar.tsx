@@ -1,4 +1,4 @@
-import { Home, User, Radio, Users, MessageSquare, Sparkles, FileText, Shield, Settings, BookOpen, Music, AlertTriangle, Database } from "lucide-react";
+import { Home, User, Radio, Users, MessageSquare, Sparkles, FileText, Shield, Settings, BookOpen, Music, AlertTriangle, Database, Coins, Vote, Eye, Brain } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -27,6 +27,8 @@ const communityItems = [
   { title: "Grupos", url: "/groups", icon: Users },
   { title: "Lives", url: "/lives", icon: Radio },
   { title: "Conciertos Sensoriales", url: "/sensory-concerts", icon: Music },
+  { title: "TAMV Credits", url: "/economy", icon: Coins },
+  { title: "DAO Governance", url: "/dao", icon: Vote },
 ];
 
 const institutionalItems = [
@@ -35,6 +37,9 @@ const institutionalItems = [
   { title: "Auditorías", url: "/audits", icon: Shield },
   { title: "Monitor de Crisis", url: "/crisis", icon: AlertTriangle },
   { title: "Galería", url: "/gallery", icon: Database },
+  { title: "KAOS Audio 3D", url: "/kaos-audio", icon: Music },
+  { title: "Anubis Sentinel", url: "/sentinel", icon: Eye },
+  { title: "DEKATEOTL", url: "/dekateotl", icon: Brain },
 ];
 
 const settingsItems = [
