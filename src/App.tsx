@@ -25,6 +25,12 @@ import Channels from "./pages/Channels";
 import Groups from "./pages/Groups";
 import SensoryConcerts from "./pages/SensoryConcerts";
 import IsabellaChat from "./pages/IsabellaChat";
+import Economy from "./pages/Economy";
+import DAO from "./pages/DAO";
+import KAOSAudio from "./pages/KAOSAudio";
+import Sentinel from "./pages/Sentinel";
+import Dekateotl from "./pages/Dekateotl";
+import { BackgroundEffects } from "./components/BackgroundEffects";
 
 const queryClient = new QueryClient();
 
@@ -35,7 +41,8 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <SidebarProvider>
-          <div className="min-h-screen flex w-full bg-background dark">
+          <div className="min-h-screen flex w-full bg-background dark relative">
+            <BackgroundEffects />
             <AppSidebar />
             <div className="flex-1 flex flex-col">
               <header className="h-14 flex items-center justify-end px-6 border-b border-border/40 bg-background/95 backdrop-blur-sm">
@@ -61,6 +68,11 @@ const App = () => (
                   <Route path="/channels" element={<Channels />} />
                   <Route path="/groups" element={<Groups />} />
                   <Route path="/sensory-concerts" element={<SensoryConcerts />} />
+                  <Route path="/economy" element={<Economy />} />
+                  <Route path="/dao" element={<DAO />} />
+                  <Route path="/kaos-audio" element={<KAOSAudio />} />
+                  <Route path="/sentinel" element={<Sentinel />} />
+                  <Route path="/dekateotl" element={<Dekateotl />} />
                   <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
