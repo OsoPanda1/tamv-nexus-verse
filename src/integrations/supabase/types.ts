@@ -387,6 +387,51 @@ export type Database = {
         }
         Relationships: []
       }
+      kaos_sessions: {
+        Row: {
+          created_at: string
+          current_track: number
+          depth_3d: number
+          host_id: string | null
+          id: string
+          is_playing: boolean
+          playback_position: number
+          resonance: number
+          reverb: number
+          title: string
+          updated_at: string
+          volume: number
+        }
+        Insert: {
+          created_at?: string
+          current_track?: number
+          depth_3d?: number
+          host_id?: string | null
+          id?: string
+          is_playing?: boolean
+          playback_position?: number
+          resonance?: number
+          reverb?: number
+          title: string
+          updated_at?: string
+          volume?: number
+        }
+        Update: {
+          created_at?: string
+          current_track?: number
+          depth_3d?: number
+          host_id?: string | null
+          id?: string
+          is_playing?: boolean
+          playback_position?: number
+          resonance?: number
+          reverb?: number
+          title?: string
+          updated_at?: string
+          volume?: number
+        }
+        Relationships: []
+      }
       messages: {
         Row: {
           attachment_url: string | null
