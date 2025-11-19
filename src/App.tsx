@@ -30,6 +30,8 @@ import DAO from "./pages/DAO";
 import KAOSAudio from "./pages/KAOSAudio";
 import Sentinel from "./pages/Sentinel";
 import Dekateotl from "./pages/Dekateotl";
+import Store from "./pages/Store";
+import DataGit from "./pages/DataGit";
 import { BackgroundEffects } from "./components/BackgroundEffects";
 
 const queryClient = new QueryClient();
@@ -70,10 +72,12 @@ const App = () => (
                   <Route path="/sensory-concerts" element={<SensoryConcerts />} />
                   <Route path="/economy" element={<Economy />} />
                   <Route path="/dao" element={<DAO />} />
-                  <Route path="/kaos-audio" element={<KAOSAudio />} />
-                  <Route path="/sentinel" element={<Sentinel />} />
-                  <Route path="/dekateotl" element={<Dekateotl />} />
-                  <Route path="*" element={<NotFound />} />
+              <Route path="/kaos-audio" element={<KAOSAudio />} />
+              <Route path="/sentinel" element={<Sentinel />} />
+              <Route path="/dekateotl" element={<Dekateotl />} />
+              <Route path="/store" element={<Store />} />
+              <Route path="/datagit" element={<DataGit />} />
+              <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
             </div>

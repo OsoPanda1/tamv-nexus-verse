@@ -1,4 +1,4 @@
-import { Home, User, Radio, Users, MessageSquare, Sparkles, FileText, Shield, Settings, BookOpen, Music, AlertTriangle, Database, Coins, Vote, Eye, Brain } from "lucide-react";
+import { Home, User, Radio, Users, MessageSquare, Sparkles, FileText, Shield, Settings, BookOpen, Music, AlertTriangle, Database, Coins, Vote, Eye, Brain, Code, Zap, Gift, Github } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -40,6 +40,8 @@ const institutionalItems = [
   { title: "KAOS Audio 3D", url: "/kaos-audio", icon: Music },
   { title: "Anubis Sentinel", url: "/sentinel", icon: Eye },
   { title: "DEKATEOTL", url: "/dekateotl", icon: Brain },
+  { title: "Tienda", url: "/store", icon: Gift },
+  { title: "DataGit", url: "/datagit", icon: Github },
 ];
 
 const settingsItems = [
