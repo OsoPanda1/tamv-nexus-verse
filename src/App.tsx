@@ -32,6 +32,7 @@ import Sentinel from "./pages/Sentinel";
 import Dekateotl from "./pages/Dekateotl";
 import Store from "./pages/Store";
 import DataGit from "./pages/DataGit";
+import Singularity from "./pages/Singularity";
 import { BackgroundEffects } from "./components/BackgroundEffects";
 
 const queryClient = new QueryClient();
@@ -77,6 +78,7 @@ const App = () => (
               <Route path="/dekateotl" element={<Dekateotl />} />
               <Route path="/store" element={<Store />} />
               <Route path="/datagit" element={<DataGit />} />
+              <Route path="/singularity" element={<Singularity />} />
               <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>

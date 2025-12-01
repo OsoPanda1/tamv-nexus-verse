@@ -618,6 +618,132 @@ export type Database = {
         }
         Relationships: []
       }
+      singularity_analysis: {
+        Row: {
+          analysis_type: string
+          created_at: string
+          domains_map: Json | null
+          duplicates_found: Json | null
+          id: string
+          migration_plan: Json | null
+          report_data: Json
+          total_files: number | null
+          total_lines: number | null
+          total_repos: number | null
+        }
+        Insert: {
+          analysis_type: string
+          created_at?: string
+          domains_map?: Json | null
+          duplicates_found?: Json | null
+          id?: string
+          migration_plan?: Json | null
+          report_data?: Json
+          total_files?: number | null
+          total_lines?: number | null
+          total_repos?: number | null
+        }
+        Update: {
+          analysis_type?: string
+          created_at?: string
+          domains_map?: Json | null
+          duplicates_found?: Json | null
+          id?: string
+          migration_plan?: Json | null
+          report_data?: Json
+          total_files?: number | null
+          total_lines?: number | null
+          total_repos?: number | null
+        }
+        Relationships: []
+      }
+      singularity_operations: {
+        Row: {
+          completed_at: string | null
+          error_message: string | null
+          id: string
+          log_data: Json | null
+          operation_type: string
+          repos_processed: number | null
+          repos_total: number | null
+          started_at: string
+          status: string
+        }
+        Insert: {
+          completed_at?: string | null
+          error_message?: string | null
+          id?: string
+          log_data?: Json | null
+          operation_type: string
+          repos_processed?: number | null
+          repos_total?: number | null
+          started_at?: string
+          status?: string
+        }
+        Update: {
+          completed_at?: string | null
+          error_message?: string | null
+          id?: string
+          log_data?: Json | null
+          operation_type?: string
+          repos_processed?: number | null
+          repos_total?: number | null
+          started_at?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      singularity_repos: {
+        Row: {
+          created_at: string
+          default_branch: string | null
+          description: string | null
+          domain: string | null
+          forks: number | null
+          github_user: string
+          id: string
+          language: string | null
+          last_absorbed_sha: string | null
+          last_analyzed_at: string | null
+          metadata: Json | null
+          repo_name: string
+          stars: number | null
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          default_branch?: string | null
+          description?: string | null
+          domain?: string | null
+          forks?: number | null
+          github_user?: string
+          id?: string
+          language?: string | null
+          last_absorbed_sha?: string | null
+          last_analyzed_at?: string | null
+          metadata?: Json | null
+          repo_name: string
+          stars?: number | null
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          default_branch?: string | null
+          description?: string | null
+          domain?: string | null
+          forks?: number | null
+          github_user?: string
+          id?: string
+          language?: string | null
+          last_absorbed_sha?: string | null
+          last_analyzed_at?: string | null
+          metadata?: Json | null
+          repo_name?: string
+          stars?: number | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
       streams: {
         Row: {
           created_at: string | null
