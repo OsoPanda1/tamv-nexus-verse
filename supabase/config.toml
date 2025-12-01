@@ -8,3 +8,6 @@ verify_jwt = true
 
 [functions.system-backup]
 verify_jwt = false
+
+[functions.tamv-singularity]
+verify_jwt = false
