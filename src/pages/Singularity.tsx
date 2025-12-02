@@ -4,6 +4,8 @@ import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { SingularityAnalytics } from "@/components/SingularityAnalytics";
+import { MonorepoStructureViewer } from "@/components/MonorepoStructureViewer";
 import { 
   Atom, 
   GitBranch, 
@@ -58,25 +60,46 @@ export default function Singularity() {
   } = useSingularity();
 
   return (
-    <div className="container mx-auto px-4 py-8">
+    <div className="container mx-auto px-4 py-8 relative">
+      {/* Animated background particles */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-20">
+        <div className="absolute w-96 h-96 bg-primary/30 rounded-full blur-3xl -top-48 -left-48 animate-pulse" />
+        <div className="absolute w-96 h-96 bg-accent/20 rounded-full blur-3xl top-1/2 right-0 animate-pulse" style={{ animationDelay: '1s' }} />
+        <div className="absolute w-96 h-96 bg-secondary/20 rounded-full blur-3xl bottom-0 left-1/3 animate-pulse" style={{ animationDelay: '2s' }} />
+      </div>
+
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
+        className="relative z-10"
       >
         {/* Header */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-8">
           <div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent flex items-center gap-3">
-              <Atom className="w-12 h-12 animate-pulse" />
+            <motion.h1 
+              className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-primary via-accent to-secondary bg-clip-text text-transparent flex items-center gap-3"
+              initial={{ scale: 0.9 }}
+              animate={{ scale: 1 }}
+              transition={{ duration: 0.5, type: "spring" }}
+            >
+              <Atom className="w-12 h-12 animate-spin" style={{ animationDuration: '10s' }} />
               TAMV Singularity
-            </h1>
-            <p className="text-muted-foreground text-lg">
-              Hoyo Negro - Absorción y Cartografía de Repositorios TAMV
+            </motion.h1>
+            <p className="text-muted-foreground text-lg font-medium">
+              🌑 Hoyo Negro - Motor de Absorción, Análisis y Cartografía Repositorios TAMV
             </p>
-            <p className="text-sm text-muted-foreground mt-2">
-              Perfil origen: <span className="text-primary">github.com/OsoPanda1</span>
-            </p>
+            <div className="flex flex-wrap gap-3 mt-3">
+              <span className="text-sm px-3 py-1 rounded-full bg-primary/20 border border-primary/30 text-primary">
+                Perfil: <span className="font-bold">github.com/OsoPanda1</span>
+              </span>
+              <span className="text-sm px-3 py-1 rounded-full bg-green-500/20 border border-green-500/30 text-green-400">
+                Estado: Operativo
+              </span>
+              <span className="text-sm px-3 py-1 rounded-full bg-blue-500/20 border border-blue-500/30 text-blue-400">
+                Arquitectura: Quantum+FENIX
+              </span>
+            </div>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -293,58 +316,14 @@ export default function Singularity() {
 
           {/* Analysis Tab */}
           <TabsContent value="analysis">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <Card className="glass-tamv p-6">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <Code className="w-5 h-5" />
-                  Lenguajes de Programación
-                </h3>
-                <div className="space-y-3">
-                  {Object.entries(stats.languages)
-                    .sort(([, a], [, b]) => b - a)
-                    .map(([language, count]) => (
-                      <div key={language}>
-                        <div className="flex justify-between mb-1">
-                          <span className="text-sm font-medium">{language}</span>
-                          <span className="text-sm text-muted-foreground">{count} repos</span>
-                        </div>
-                        <Progress 
-                          value={(count / stats.totalRepos) * 100} 
-                          className="h-2"
-                        />
-                      </div>
-                    ))}
-                </div>
-              </Card>
-
-              <Card className="glass-tamv p-6">
-                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-                  <AlertCircle className="w-5 h-5" />
-                  Duplicados Potenciales
-                </h3>
-                {analysis?.duplicates_found && analysis.duplicates_found.length > 0 ? (
-                  <div className="space-y-4">
-                    {analysis.duplicates_found.map((dup: any, index: number) => (
-                      <div key={index} className="p-3 bg-yellow-500/10 rounded-lg border border-yellow-500/30">
-                        <p className="font-medium text-yellow-400 mb-2">Patrón: "{dup.pattern}"</p>
-                        <ul className="text-sm space-y-1">
-                          {dup.repos.map((repo: string, i: number) => (
-                            <li key={i} className="text-muted-foreground">• {repo}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-muted-foreground">Ejecuta "Analyze" para detectar duplicados</p>
-                )}
-              </Card>
-
+            <div className="grid grid-cols-1 gap-6">
+              <SingularityAnalytics stats={stats} />
+              
               {analysis && (
-                <Card className="glass-tamv p-6 lg:col-span-2">
+                <Card className="glass-tamv p-6">
                   <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                     <Activity className="w-5 h-5" />
-                    Último Análisis
+                    Último Análisis Completo
                   </h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                     <div className="text-center p-4 bg-primary/10 rounded-lg">
@@ -369,6 +348,29 @@ export default function Singularity() {
                   </p>
                 </Card>
               )}
+              
+              <Card className="glass-tamv p-6">
+                <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
+                  <AlertCircle className="w-5 h-5" />
+                  Duplicados Potenciales
+                </h3>
+                {analysis?.duplicates_found && analysis.duplicates_found.length > 0 ? (
+                  <div className="space-y-4">
+                    {analysis.duplicates_found.map((dup: any, index: number) => (
+                      <div key={index} className="p-3 bg-yellow-500/10 rounded-lg border border-yellow-500/30">
+                        <p className="font-medium text-yellow-400 mb-2">Patrón: "{dup.pattern}"</p>
+                        <ul className="text-sm space-y-1">
+                          {dup.repos.map((repo: string, i: number) => (
+                            <li key={i} className="text-muted-foreground">• {repo}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-muted-foreground">Ejecuta "Analyze" para detectar duplicados</p>
+                )}
+              </Card>
             </div>
           </TabsContent>
 
@@ -430,89 +432,49 @@ export default function Singularity() {
 
           {/* Migration Plan Tab */}
           <TabsContent value="migration">
-            <Card className="glass-tamv p-6">
-              <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
-                <Layers className="w-5 h-5" />
-                Plan de Migración al Monorepo Madre
-              </h3>
-              
-              <div className="space-y-6">
-                {analysis?.migration_plan && Object.entries(analysis.migration_plan).map(([phase, data]: [string, any]) => (
-                  <div key={phase} className="p-4 border border-border/50 rounded-lg">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <Badge variant={data.priority === 'critical' ? 'destructive' : data.priority === 'high' ? 'default' : 'outline'}>
-                          {data.priority}
-                        </Badge>
-                        <h4 className="font-bold">{data.name}</h4>
+            <div className="space-y-6">
+              <Card className="glass-tamv p-6">
+                <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                  <Layers className="w-5 h-5" />
+                  Plan de Migración al Monorepo Madre
+                </h3>
+                
+                <div className="space-y-6">
+                  {analysis?.migration_plan && Object.entries(analysis.migration_plan).map(([phase, data]: [string, any]) => (
+                    <div key={phase} className="p-4 border border-border/50 rounded-lg">
+                      <div className="flex items-center justify-between mb-3">
+                        <div className="flex items-center gap-2">
+                          <Badge variant={data.priority === 'critical' ? 'destructive' : data.priority === 'high' ? 'default' : 'outline'}>
+                            {data.priority}
+                          </Badge>
+                          <h4 className="font-bold">{data.name}</h4>
+                        </div>
+                        <code className="text-xs bg-primary/20 px-2 py-1 rounded">{data.target}</code>
                       </div>
-                      <code className="text-xs bg-primary/20 px-2 py-1 rounded">{data.target}</code>
+                      <div className="flex flex-wrap gap-2">
+                        {data.repos?.map((repo: string) => (
+                          <Badge key={repo} variant="outline" className="text-xs">
+                            {repo}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {data.repos?.map((repo: string) => (
-                        <Badge key={repo} variant="outline" className="text-xs">
-                          {repo}
-                        </Badge>
-                      ))}
+                  ))}
+
+                  {!analysis?.migration_plan && (
+                    <div className="text-center py-8">
+                      <p className="text-muted-foreground mb-4">Ejecuta "Analyze" para generar el plan de migración</p>
+                      <Button onClick={() => executeAction('analyze')} disabled={isLoading}>
+                        <Activity className="w-4 h-4 mr-2" />
+                        Generar Plan
+                      </Button>
                     </div>
-                  </div>
-                ))}
+                  )}
+                </div>
+              </Card>
 
-                {!analysis?.migration_plan && (
-                  <div className="text-center py-8">
-                    <p className="text-muted-foreground mb-4">Ejecuta "Analyze" para generar el plan de migración</p>
-                    <Button onClick={() => executeAction('analyze')} disabled={isLoading}>
-                      <Activity className="w-4 h-4 mr-2" />
-                      Generar Plan
-                    </Button>
-                  </div>
-                )}
-              </div>
-
-              {/* Monorepo Structure Preview */}
-              <div className="mt-8 p-4 bg-black/30 rounded-lg">
-                <h4 className="font-bold mb-4 flex items-center gap-2">
-                  <Terminal className="w-4 h-4" />
-                  Estructura del Monorepo Madre
-                </h4>
-                <pre className="text-xs text-muted-foreground overflow-auto">
-{`tamv-core-singularity/
-├── apps/
-│   ├── web/                # App principal social/metaverso
-│   ├── xr/                 # Experiencias XR/WebXR
-│   ├── banco/              # Banco TAMV
-│   ├── puentes/            # Puentes Oníricos
-│   └── dev-hub/            # Portal developers + Codex
-├── backend/
-│   ├── api-gateway/
-│   └── services/
-│       ├── identity/
-│       ├── tamvcrums/
-│       ├── dreamspaces/
-│       ├── economy/
-│       └── notifications/
-├── packages/
-│   ├── ui/
-│   ├── isabella-core/
-│   ├── tamv-core-domain/
-│   └── telemetry/
-├── docs/
-│   ├── codex/
-│   ├── api/
-│   └── dev-hub/
-├── absorbed/               # Repos absorbidos (con historia)
-│   ├── repo-docs-hub/
-│   ├── tamv-digital-nexus/
-│   ├── dreamspace-nexus/
-│   └── ...
-├── .singularity-state.json
-├── ANALYSIS.md
-├── MIGRATION_PLAN.md
-├── CODEOWNERS
-└── README.md`}
-                </pre>
-              </div>
-            </Card>
+              <MonorepoStructureViewer />
+            </div>
           </TabsContent>
         </Tabs>
       </motion.div>
