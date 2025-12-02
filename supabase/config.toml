@@ -11,3 +11,9 @@ verify_jwt = false
 
 [functions.tamv-singularity]
 verify_jwt = false
+
+[functions.tamv-crums]
+verify_jwt = false
+
+[functions.fenix-protocol]
+verify_jwt = false

@@ -318,6 +318,90 @@ export type Database = {
         }
         Relationships: []
       }
+      fenix_alerts: {
+        Row: {
+          acknowledged_at: string | null
+          acknowledged_by: string | null
+          alert_type: string
+          auto_healing_attempted: boolean | null
+          auto_healing_success: boolean | null
+          created_at: string
+          details: Json | null
+          id: string
+          message: string
+          resolved_at: string | null
+          severity: string
+          source: string
+          status: string
+          updated_at: string
+        }
+        Insert: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_type: string
+          auto_healing_attempted?: boolean | null
+          auto_healing_success?: boolean | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          message: string
+          resolved_at?: string | null
+          severity: string
+          source: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          acknowledged_at?: string | null
+          acknowledged_by?: string | null
+          alert_type?: string
+          auto_healing_attempted?: boolean | null
+          auto_healing_success?: boolean | null
+          created_at?: string
+          details?: Json | null
+          id?: string
+          message?: string
+          resolved_at?: string | null
+          severity?: string
+          source?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      fenix_metrics: {
+        Row: {
+          created_at: string
+          id: string
+          metric_name: string
+          metric_unit: string | null
+          metric_value: number
+          source: string
+          tags: Json | null
+          timestamp: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          metric_name: string
+          metric_unit?: string | null
+          metric_value: number
+          source: string
+          tags?: Json | null
+          timestamp?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          metric_name?: string
+          metric_unit?: string | null
+          metric_value?: number
+          source?: string
+          tags?: Json | null
+          timestamp?: string
+        }
+        Relationships: []
+      }
       groups: {
         Row: {
           category: string | null
@@ -822,6 +906,93 @@ export type Database = {
         }
         Relationships: []
       }
+      tamv_behavior_analysis: {
+        Row: {
+          analysis_date: string
+          anomaly_score: number | null
+          category_distribution: Json | null
+          created_at: string
+          event_count: number | null
+          id: string
+          insights: Json | null
+          risk_level: string | null
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          analysis_date?: string
+          anomaly_score?: number | null
+          category_distribution?: Json | null
+          created_at?: string
+          event_count?: number | null
+          id?: string
+          insights?: Json | null
+          risk_level?: string | null
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          analysis_date?: string
+          anomaly_score?: number | null
+          category_distribution?: Json | null
+          created_at?: string
+          event_count?: number | null
+          id?: string
+          insights?: Json | null
+          risk_level?: string | null
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      tamv_crums: {
+        Row: {
+          blockchain_index: number | null
+          category: string
+          created_at: string
+          data: Json
+          event_type: string
+          id: string
+          integrity_hash: string
+          metadata: Json | null
+          previous_hash: string | null
+          session_id: string | null
+          source: string
+          timestamp: string
+          user_id: string | null
+        }
+        Insert: {
+          blockchain_index?: number | null
+          category: string
+          created_at?: string
+          data?: Json
+          event_type: string
+          id?: string
+          integrity_hash: string
+          metadata?: Json | null
+          previous_hash?: string | null
+          session_id?: string | null
+          source: string
+          timestamp?: string
+          user_id?: string | null
+        }
+        Update: {
+          blockchain_index?: number | null
+          category?: string
+          created_at?: string
+          data?: Json
+          event_type?: string
+          id?: string
+          integrity_hash?: string
+          metadata?: Json | null
+          previous_hash?: string | null
+          session_id?: string | null
+          source?: string
+          timestamp?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       transactions: {
         Row: {
           amount: number
@@ -878,6 +1049,16 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      generate_integrity_hash: {
+        Args: {
+          p_category: string
+          p_data: Json
+          p_event_type: string
+          p_previous_hash: string
+          p_timestamp: string
+        }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
