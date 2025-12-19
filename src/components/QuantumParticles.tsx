@@ -31,12 +31,12 @@ export const QuantumParticles = () => {
     window.addEventListener('resize', resizeCanvas);
 
     // Initialize particles
-    const particleCount = 80;
+    const particleCount = 100;
     const colors = [
-      'rgba(139, 92, 246, 0.6)', // purple
-      'rgba(236, 72, 153, 0.6)', // pink
-      'rgba(59, 130, 246, 0.6)', // blue
-      'rgba(16, 185, 129, 0.6)', // green
+      'rgba(0, 255, 255, 0.7)',   // cyan
+      'rgba(255, 200, 50, 0.6)',  // gold
+      'rgba(0, 200, 255, 0.5)',   // light cyan
+      'rgba(100, 255, 200, 0.4)', // emerald
     ];
 
     particlesRef.current = Array.from({ length: particleCount }, () => ({
