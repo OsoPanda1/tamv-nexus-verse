@@ -79,10 +79,10 @@ export const BackgroundEffects = () => {
             initial={{ opacity: 0, x: 100 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: 100 }}
-            className="fixed bottom-20 right-4 z-50 glass-epic rounded-2xl p-4 w-64"
+            className="fixed bottom-20 right-4 z-50 glass-quantum rounded-2xl p-4 w-64"
           >
-            <h4 className="text-sm font-bold mb-3 text-center bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
-              Efectos Visuales TAMV
+            <h4 className="text-sm font-bold mb-3 text-center gradient-text-cyber">
+              FX
             </h4>
             <div className="grid grid-cols-3 gap-2">
               {effects.map((e) => {
@@ -123,8 +123,8 @@ export const BackgroundEffects = () => {
           size="sm"
           onClick={() => setShowPanel(!showPanel)}
           onDoubleClick={cycleEffect}
-          className="glass-epic ring-2 ring-primary/30 backdrop-blur-2xl transition-all hover:ring-primary/50 px-4 py-2"
-          title={`Efecto: ${currentEffect?.title} - Click para panel, doble click para cambiar`}
+          className="glass-neon ring-1 ring-primary/30 backdrop-blur-2xl transition-all hover:ring-primary/50 px-3 py-2"
+          title="FX"
         >
           <CurrentIcon className="h-4 w-4 mr-2 text-primary" />
           <span className="text-xs font-medium">{currentEffect?.title}</span>
