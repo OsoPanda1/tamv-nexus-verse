@@ -318,6 +318,77 @@ export type Database = {
         }
         Relationships: []
       }
+      evidence_sources: {
+        Row: {
+          authors: string | null
+          bias_risk: string | null
+          claim_id: string
+          created_at: string
+          doi: string | null
+          exclusion_reason: string | null
+          id: string
+          inclusion_decision: string
+          isbn: string | null
+          jurisdiction: string | null
+          publication_venue: string | null
+          publication_year: number | null
+          quality_score: string | null
+          source_type: string
+          summary: string | null
+          synthesis_weight: number | null
+          title: string
+          url: string | null
+        }
+        Insert: {
+          authors?: string | null
+          bias_risk?: string | null
+          claim_id: string
+          created_at?: string
+          doi?: string | null
+          exclusion_reason?: string | null
+          id?: string
+          inclusion_decision?: string
+          isbn?: string | null
+          jurisdiction?: string | null
+          publication_venue?: string | null
+          publication_year?: number | null
+          quality_score?: string | null
+          source_type: string
+          summary?: string | null
+          synthesis_weight?: number | null
+          title: string
+          url?: string | null
+        }
+        Update: {
+          authors?: string | null
+          bias_risk?: string | null
+          claim_id?: string
+          created_at?: string
+          doi?: string | null
+          exclusion_reason?: string | null
+          id?: string
+          inclusion_decision?: string
+          isbn?: string | null
+          jurisdiction?: string | null
+          publication_venue?: string | null
+          publication_year?: number | null
+          quality_score?: string | null
+          source_type?: string
+          summary?: string | null
+          synthesis_weight?: number | null
+          title?: string
+          url?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "evidence_sources_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "paradigm_claims"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fenix_alerts: {
         Row: {
           acknowledged_at: string | null
@@ -590,6 +661,78 @@ export type Database = {
         }
         Relationships: []
       }
+      paradigm_claims: {
+        Row: {
+          audit_bundle_id: string | null
+          book_pi_hash: string | null
+          category: string
+          created_at: string
+          created_by: string | null
+          decision_record_id: string | null
+          eoct_policy_version: string | null
+          evidence_level: string | null
+          id: string
+          is_featured: boolean | null
+          origin: string | null
+          ranking_weight: number | null
+          record_type: string | null
+          reviewed_by: string | null
+          slug: string
+          statement: string
+          status: string
+          title: string
+          updated_at: string
+          validated_at: string | null
+          visibility: string | null
+        }
+        Insert: {
+          audit_bundle_id?: string | null
+          book_pi_hash?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          decision_record_id?: string | null
+          eoct_policy_version?: string | null
+          evidence_level?: string | null
+          id?: string
+          is_featured?: boolean | null
+          origin?: string | null
+          ranking_weight?: number | null
+          record_type?: string | null
+          reviewed_by?: string | null
+          slug: string
+          statement: string
+          status?: string
+          title: string
+          updated_at?: string
+          validated_at?: string | null
+          visibility?: string | null
+        }
+        Update: {
+          audit_bundle_id?: string | null
+          book_pi_hash?: string | null
+          category?: string
+          created_at?: string
+          created_by?: string | null
+          decision_record_id?: string | null
+          eoct_policy_version?: string | null
+          evidence_level?: string | null
+          id?: string
+          is_featured?: boolean | null
+          origin?: string | null
+          ranking_weight?: number | null
+          record_type?: string | null
+          reviewed_by?: string | null
+          slug?: string
+          statement?: string
+          status?: string
+          title?: string
+          updated_at?: string
+          validated_at?: string | null
+          visibility?: string | null
+        }
+        Relationships: []
+      }
       pi_scores: {
         Row: {
           category: string | null
@@ -616,6 +759,62 @@ export type Database = {
           user_id?: string | null
         }
         Relationships: []
+      }
+      prisma_records: {
+        Row: {
+          claim_id: string
+          created_at: string
+          exclusion_criteria: string | null
+          flow_diagram: Json | null
+          id: string
+          inclusion_criteria: string | null
+          records_excluded: number | null
+          records_identified: number | null
+          records_included: number | null
+          records_screened: number | null
+          search_strategy: Json
+          synthesis_summary: string | null
+          updated_at: string
+        }
+        Insert: {
+          claim_id: string
+          created_at?: string
+          exclusion_criteria?: string | null
+          flow_diagram?: Json | null
+          id?: string
+          inclusion_criteria?: string | null
+          records_excluded?: number | null
+          records_identified?: number | null
+          records_included?: number | null
+          records_screened?: number | null
+          search_strategy?: Json
+          synthesis_summary?: string | null
+          updated_at?: string
+        }
+        Update: {
+          claim_id?: string
+          created_at?: string
+          exclusion_criteria?: string | null
+          flow_diagram?: Json | null
+          id?: string
+          inclusion_criteria?: string | null
+          records_excluded?: number | null
+          records_identified?: number | null
+          records_included?: number | null
+          records_screened?: number | null
+          search_strategy?: Json
+          synthesis_summary?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "prisma_records_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "paradigm_claims"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       profiles: {
         Row: {
@@ -659,6 +858,59 @@ export type Database = {
           wallet_balance?: number | null
         }
         Relationships: []
+      }
+      recognition_wall_entries: {
+        Row: {
+          badge_icon: string | null
+          claim_id: string
+          created_at: string
+          display_order: number | null
+          featured_until: string | null
+          headline: string
+          id: string
+          is_visible: boolean | null
+          short_description: string | null
+          tags: string[] | null
+          updated_at: string
+          view_count: number | null
+        }
+        Insert: {
+          badge_icon?: string | null
+          claim_id: string
+          created_at?: string
+          display_order?: number | null
+          featured_until?: string | null
+          headline: string
+          id?: string
+          is_visible?: boolean | null
+          short_description?: string | null
+          tags?: string[] | null
+          updated_at?: string
+          view_count?: number | null
+        }
+        Update: {
+          badge_icon?: string | null
+          claim_id?: string
+          created_at?: string
+          display_order?: number | null
+          featured_until?: string | null
+          headline?: string
+          id?: string
+          is_visible?: boolean | null
+          short_description?: string | null
+          tags?: string[] | null
+          updated_at?: string
+          view_count?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "recognition_wall_entries_claim_id_fkey"
+            columns: ["claim_id"]
+            isOneToOne: false
+            referencedRelation: "paradigm_claims"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sensory_concerts: {
         Row: {
