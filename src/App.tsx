@@ -33,6 +33,7 @@ import Dekateotl from "./pages/Dekateotl";
 import Store from "./pages/Store";
 import DataGit from "./pages/DataGit";
 import Singularity from "./pages/Singularity";
+import ParadigmWall from "./pages/ParadigmWall";
 import { BackgroundEffects } from "./components/BackgroundEffects";
 
 const queryClient = new QueryClient();
@@ -79,6 +80,7 @@ const App = () => (
               <Route path="/store" element={<Store />} />
               <Route path="/datagit" element={<DataGit />} />
               <Route path="/singularity" element={<Singularity />} />
+              <Route path="/paradigm-wall" element={<ParadigmWall />} />
               <Route path="*" element={<NotFound />} />
                 </Routes>
               </main>
