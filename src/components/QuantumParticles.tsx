@@ -33,10 +33,10 @@ export const QuantumParticles = () => {
     // Initialize particles
     const particleCount = 100;
     const colors = [
-      'rgba(0, 255, 255, 0.7)',   // cyan
-      'rgba(255, 200, 50, 0.6)',  // gold
-      'rgba(0, 200, 255, 0.5)',   // light cyan
-      'rgba(100, 255, 200, 0.4)', // emerald
+      'rgba(34, 197, 94, 0.7)',   // Flag Green
+      'rgba(239, 68, 68, 0.6)',   // Cherry Red
+      'rgba(255, 255, 255, 0.5)', // Pure White
+      'rgba(180, 180, 180, 0.4)', // Silver
     ];
 
     particlesRef.current = Array.from({ length: particleCount }, () => ({
