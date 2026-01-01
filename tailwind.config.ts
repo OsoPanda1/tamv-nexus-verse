@@ -57,15 +57,18 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
-        // TAMV Quantum Color System
+        // TAMV Advanced Color System
         tamv: {
           void: "hsl(var(--tamv-void))",
           abyss: "hsl(var(--tamv-abyss))",
-          cyber: "hsl(var(--tamv-cyber))",
-          neon: "hsl(var(--tamv-neon))",
+          white: "hsl(var(--tamv-pure-white))",
+          silver: "hsl(var(--tamv-silver))",
+          "silver-dark": "hsl(var(--tamv-silver-dark))",
+          green: "hsl(var(--tamv-green))",
+          "green-glow": "hsl(var(--tamv-green-glow))",
+          cherry: "hsl(var(--tamv-cherry))",
+          "cherry-glow": "hsl(var(--tamv-cherry-glow))",
           gold: "hsl(var(--tamv-gold))",
-          magenta: "hsl(var(--tamv-magenta))",
-          violet: "hsl(var(--tamv-violet))",
           emerald: "hsl(var(--tamv-emerald))",
         },
       },
