@@ -95,6 +95,7 @@ const App = () => (
                     <Route path="/datagit" element={<DataGit />} />
                     <Route path="/singularity" element={<Singularity />} />
                     <Route path="/paradigm-wall" element={<ParadigmWall />} />
+                    <Route path="/rdm" element={<RDMDigital />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>
