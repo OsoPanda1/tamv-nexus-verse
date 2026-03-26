@@ -39,6 +39,7 @@ const Store = lazy(() => import("./pages/Store"));
 const DataGit = lazy(() => import("./pages/DataGit"));
 const Singularity = lazy(() => import("./pages/Singularity"));
 const ParadigmWall = lazy(() => import("./pages/ParadigmWall"));
+const RDMDigital = lazy(() => import("./pages/RDMDigital"));
 
 const queryClient = new QueryClient();
 
