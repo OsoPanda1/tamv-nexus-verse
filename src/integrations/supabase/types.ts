@@ -859,6 +859,242 @@ export type Database = {
         }
         Relationships: []
       }
+      rdm_businesses: {
+        Row: {
+          address: string | null
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_open: boolean | null
+          lat: number
+          lng: number
+          name: string
+          open_hours: Json | null
+          owner_id: string | null
+          phone: string | null
+          rating: number | null
+          revenue_trend: string | null
+          tags: string[] | null
+          updated_at: string
+          website: string | null
+        }
+        Insert: {
+          address?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_open?: boolean | null
+          lat: number
+          lng: number
+          name: string
+          open_hours?: Json | null
+          owner_id?: string | null
+          phone?: string | null
+          rating?: number | null
+          revenue_trend?: string | null
+          tags?: string[] | null
+          updated_at?: string
+          website?: string | null
+        }
+        Update: {
+          address?: string | null
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_open?: boolean | null
+          lat?: number
+          lng?: number
+          name?: string
+          open_hours?: Json | null
+          owner_id?: string | null
+          phone?: string | null
+          rating?: number | null
+          revenue_trend?: string | null
+          tags?: string[] | null
+          updated_at?: string
+          website?: string | null
+        }
+        Relationships: []
+      }
+      rdm_events: {
+        Row: {
+          attendees_count: number | null
+          category: string | null
+          created_at: string
+          description: string | null
+          duration_minutes: number | null
+          id: string
+          image_url: string | null
+          is_active: boolean | null
+          lat: number | null
+          lng: number | null
+          location: string | null
+          organizer_id: string | null
+          scheduled_at: string | null
+          title: string
+        }
+        Insert: {
+          attendees_count?: number | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          lat?: number | null
+          lng?: number | null
+          location?: string | null
+          organizer_id?: string | null
+          scheduled_at?: string | null
+          title: string
+        }
+        Update: {
+          attendees_count?: number | null
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          duration_minutes?: number | null
+          id?: string
+          image_url?: string | null
+          is_active?: boolean | null
+          lat?: number | null
+          lng?: number | null
+          location?: string | null
+          organizer_id?: string | null
+          scheduled_at?: string | null
+          title?: string
+        }
+        Relationships: []
+      }
+      rdm_places: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          lat: number
+          lng: number
+          name: string
+          rating: number | null
+          tags: string[] | null
+          updated_at: string
+        }
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          lat: number
+          lng: number
+          name: string
+          rating?: number | null
+          tags?: string[] | null
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          lat?: number
+          lng?: number
+          name?: string
+          rating?: number | null
+          tags?: string[] | null
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      rdm_posts: {
+        Row: {
+          content: string
+          created_at: string
+          id: string
+          image_url: string | null
+          likes_count: number | null
+          place_id: string | null
+          user_id: string | null
+        }
+        Insert: {
+          content: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          likes_count?: number | null
+          place_id?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          content?: string
+          created_at?: string
+          id?: string
+          image_url?: string | null
+          likes_count?: number | null
+          place_id?: string | null
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "rdm_posts_place_id_fkey"
+            columns: ["place_id"]
+            isOneToOne: false
+            referencedRelation: "rdm_places"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      rdm_routes: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          difficulty: string | null
+          duration_minutes: number | null
+          id: string
+          image_url: string | null
+          is_featured: boolean | null
+          name: string
+          waypoints: Json | null
+        }
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string | null
+          duration_minutes?: number | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          name: string
+          waypoints?: Json | null
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string | null
+          duration_minutes?: number | null
+          id?: string
+          image_url?: string | null
+          is_featured?: boolean | null
+          name?: string
+          waypoints?: Json | null
+        }
+        Relationships: []
+      }
       recognition_wall_entries: {
         Row: {
           badge_icon: string | null

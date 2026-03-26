@@ -39,6 +39,7 @@ const Store = lazy(() => import("./pages/Store"));
 const DataGit = lazy(() => import("./pages/DataGit"));
 const Singularity = lazy(() => import("./pages/Singularity"));
 const ParadigmWall = lazy(() => import("./pages/ParadigmWall"));
+const RDMDigital = lazy(() => import("./pages/RDMDigital"));
 
 const queryClient = new QueryClient();
 
@@ -94,6 +95,7 @@ const App = () => (
                     <Route path="/datagit" element={<DataGit />} />
                     <Route path="/singularity" element={<Singularity />} />
                     <Route path="/paradigm-wall" element={<ParadigmWall />} />
+                    <Route path="/rdm" element={<RDMDigital />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Suspense>
